@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0 时外层蕴涵前件为假。m=1 时外层前件为真，仍有求正整除见证的义务。",
+      "clause": "positive-parameter",
+      "conclusion": "每个正整数 m 都必须有一个符合题意的正整数 n，m 没有全局上界。",
+      "definitions": "从自然数中选出满足 0<m 的项，得到原文 ℤ⁺ 中的所有整数，因为每个正整数恰对应一个大于零的自然数。",
+      "dependencies": "该子句依靠自然数类型及严格序来表达正性。全称量词在蕴涵外，保证约束适用于全部 m。",
+      "hypotheses": "正文唯一的参数前提是 m>0。m>1 只激活见证的附加上界，因而不能替换外层前提。",
+      "nonvacuity": "m=1 是最小适用参数，且 n=1 给出 φ(1+1)=1∣1，表明该参数确实进入存在断言。",
+      "quantifiers": "∀ m : ℕ 的作用域覆盖整个存在结论，每个满足 0<m 的 m 都各自要求一个见证。",
+      "scope_and_credit": "README 第 5 行的首句和第 13 行的正性假设对应 Target 第 4 行。任意正参数的要求来自孙智伟的猜想 4.13。https://arxiv.org/pdf/1309.1679v9#page=18",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若允许 n=0，任何自然数都整除 0，且 0≤m(m−1)，于是同一个零值会平凡地满足其余条件。0<n 精确排除了这个退化选择。",
+      "clause": "positive-witness",
+      "conclusion": "存在一个实际的正 n，同时满足整除条件及适用的上界。存在量词的作用域涵盖全部合取。",
+      "definitions": "n 的正性由 0<n 表示，且 n 是从 m 到和 m+n 的正整数增量。",
+      "dependencies": "存在量词及合取共同规定同一见证的作用域。自然数严格序区分正增量与零。",
+      "hypotheses": "见证是在 m>0 时寻找的。0<n 是存在见证须满足的首项条件，对 m=1 与 m≥2 都成立。",
+      "nonvacuity": "m=1 时的 n=1 和 m=2 时的 n=2 都是正的实际见证，分别满足 φ(2)∣1 和 φ(4)∣2，后者也满足加上的上界。",
+      "quantifiers": "对固定的正整数 m，∃ n : ℕ 先绑定一个 n，随后正性、整除与条件上界都使用这个 n。不同 m 可以选取不同见证。",
+      "scope_and_credit": "README 第 5、13 行的正整数见证对应 Target 第 4–5 行。正性及由同一见证承担加强条件都来自原题正文。https://arxiv.org/pdf/1309.1679v9#page=18",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小可能的输入 k=2，0 与 2 的最大公因数为 2，1 与 2 互素，所以 φ(2)=1。k=0,1 在合法见证下均不可达。",
+      "clause": "totient-of-sum",
+      "conclusion": "Nat.totient (m+n) 返回纸面 φ(m+n) 的同一个数值，供随后的整除判断使用。",
+      "definitions": "Mathlib 的 Nat.totient k 计数 0≤a<k 且 gcd(k,a)=1 的自然数 a。因 k≥2，gcd(k,0)=k，所以其中的 a 恰是 1 至 k−1 中与 k 互素的数，这就是原文的 Euler totient。",
+      "dependencies": "Target 第 1 行导入 Mathlib。本地 Mathlib/Data/Nat/Totient.lean 第 35–37 行给出 Nat.totient 的计数定义，使用 Finset.range、Coprime 与基数。",
+      "hypotheses": "m≥1 且 n≥1，所以 k≥2。Lean 的 m+n 是自然数加法，与这两个正整数之和相同。",
+      "nonvacuity": "任意 k≥2 时，1 在计数范围内且 gcd(k,1)=1，因此除数 φ(k) 始终至少为 1。",
+      "quantifiers": "每个 m 的候选见证 n 决定唯一的输入 k=m+n，欧拉函数在这个确定的 k 上求值。",
+      "scope_and_credit": "README 第 13 行及保存的两种语言假设都把 φ 指定为欧拉函数，README 第 5 行给出自变量 m+n。论文在定理 1.4 处说明同一符号的含义，孙智伟在 4.13 将其用于这个和。https://arxiv.org/pdf/1309.1679v9 https://arxiv.org/pdf/1309.1679v9#page=18",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=n=1 时，整除由 1=1·1 成立。m=10,n=40 时，20∣40 成立而 40∣20 不成立，原文算例可直接检验整除方向。",
+      "clause": "divisibility",
+      "conclusion": "所选 n 必须是这个欧拉函数值的正整数倍，整除方向和作用对象都与原题一致。",
+      "definitions": "∣ 左边是除数 φ(m+n)，右边是被除数 n。因为两者为正，若按整数整除得到 n=φ(m+n)q，则整数 q 也必须为正，故可以取作自然数。自然数见证反向也给出整数整除。",
+      "dependencies": "该条件使用自然数的整除关系和乘法，以及由普通自然数加法和 Nat.totient 算出的具体除数。",
+      "hypotheses": "n>0 且 m+n≥2，使 n 及 φ(m+n) 均为正，所以内含的倍数 q 满足 q≥1。",
+      "nonvacuity": "原注给出 40=20·2，倍数可以大于 1。取 m=1,n=5，则 φ(6)=2 且 2 不整除 5，说明整除条件确实筛选正见证。",
+      "quantifiers": "对每个 m 所选的同一个 n，整除断言等价于存在自然数 q，使 n=φ(m+n)q，q 可随 m 和 n 改变。",
+      "scope_and_credit": "README 第 5 行与 Target 第 5 行对应，实际中英题面亦保留相同方向。孙智伟的 Remark 4.13 给出 20 整除 40 的算例，A248568 是该注引用的数据。https://arxiv.org/pdf/1309.1679v9#page=18",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若在 m=1 强制上界，则 n≤0 与 0<n 矛盾。m=2 是上界生效的最小参数，n=2 以等号达界且满足 φ(4)=2∣2。",
+      "clause": "quadratic-bound",
+      "conclusion": "当 m≥2，见证必须同时满足 φ(m+n)∣n 和 1≤n≤m(m−1)。当 m=1，见证须满足正性和整除。",
+      "definitions": "1<m 等价于 m>1，n≤m*(m−1) 是非严格的二次界。自然数减法只在减数超过被减数时截断，这里 m≥1，因此 m−1 与整数运算一致。",
+      "dependencies": "此子句使用自然数严格序、非严格序、减法和乘法。它依赖外层 m 与共享的见证 n，两个分支的义务由蕴涵前件 1<m 控制。",
+      "hypotheses": "参数仍覆盖所有正整数。只有 m≥2 时上界前件成立，见证正性及整除在两个分支都要成立。",
+      "nonvacuity": "m≥2 时 m(m−1)≥2，允许的见证区间非空，且 m=2 已有满足整除的 n=2。对同一 m=2，n=4 虽满足 φ(6)=2∣4，却超出上界，说明加强条件确实筛选见证。",
+      "quantifiers": "对每个 m≥2，已引入的同一个 n 还须满足上界。蕴涵位于 ∃ n 的作用域内，因而上界和整除不能分别使用两个见证。",
+      "scope_and_credit": "README 第 5 行第二句及保存中文题面的“同一个”都对应 Target 第 5 行最后一项。二次界来自原文“Moreover”句，注 4.13 的 n=40≤90 是其在 m=10 时的算例。https://arxiv.org/pdf/1309.1679v9#page=18",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4cb8c473112690303afc89cb20b2646164d70305bd7c9e73c441a81688782d2c",
+  "repository": "lean4human/L4H-20261215-032741-2BA0-TotientOfSumDividesShiftWithQuadraticBound",
+  "reviewer_operation": "site-review-kqcGbAgi9m2_tv13f2ebLe-R0ciGA1eoWRW8OZ3hXtY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接提取固定 paper.pdf 的首页和第 18 页。首页的作者、题名、期刊卷期、页段和 arXiv 版本日期与实际引文一致。PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与固定目录 identity.json 一致。第 18 页第 4.13 项只有两句正文，日期和正文与 paper.txt 第 748–749 行及该号 source-item.json 一致，注 4.13 紧随其后。4.12 另问 mn 能否整除 φ(m²+n²)，4.14 改问分拆数之差的整除关系。固定原文目录中标为 proved 的档案与解答对应第 12 页的循环互素排列猜想 3.9。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=18\n\n原文的“Moreover, we may require”指可为前一句的整除条件选择一个更受限制的见证。若 m≥2，Lean 的蕴涵前件成立，因此同一个 n 同时为正、满足 φ(m+n)∣n 且 n≤m(m−1)。若 m=1，原文和 Lean 都只要求正性与整除，例如 1∣1 即由 φ(2)=1 得到。反过来，原文在这两种情形给出的见证分别满足 Lean 的三个合取项。因而以一个共用见证的闭合命题覆盖整个 4.13，也可等价地只对 m≥2 要求有界整除见证，再由边界算例补足 m=1。取 t=m+n 时，n>0 等价于 t>m，且 m≥2 时 n≤m(m−1) 等价于 t≤m²，整除条件化为 φ(t)∣(t−m)。这验证了上界所约束的是增量 n，也验证自然数加法和减一与纸面表达式的一致性。\n\n批次的 sun-4.13-publication-request.json/request.json 及其保存的 response.json 与实际管理快照的题名、题面、出处、假设、Lean 输入、引文、归功和分类一致。请求与实现回执所指草稿的唯一字段差别是 agentDisclosure。registered-context.json 的 body 与 admin-current.json 相同。永久题号为 L4H-20261215-032741-2BA0-TotientOfSumDividesShiftWithQuadraticBound，内部记录为 6b20b3ad2b3d673d08892ba0，登记与发布修订均为 1。coordinates.json 与 review-context.json 相同，review-entry.original.json 的对应坐标相同，来源审核状态为 awaiting_review。冻结 README 第 1、5、9、13 行对应登记英文题名、题面、出处和假设，题名行去除 Markdown 标题前缀后也逐字相同。保存的中文题面明确两处正整数、φ(m+n)∣n、m>1、同一个 n 以及 n≤m(m−1)，中文假设与英文均指明欧拉函数。保存的 leanStatement 解码所得 UTF-8 字节与冻结 Target.lean 完全相同，包括末尾换行，重算 SHA-256 与坐标一致。\n\n实际主引文的 role 为 original-conjecture，提出者为 Zhi-Wei Sun，提出年为 2014，所引 arXiv 版年份为 2020，期刊书目年份为 2019。中英文主定位均落在第 4 节第 18 页的 4.13。第二条引文定位同页 Remark 4.13，第三条引文指向该注及参考文献 [10] 所列的 OEIS A248568，两条均为无角色的背景引文。按原文算例，50 以下有 50−25−10+5=20 个自然数同时避开 2 与 5 的倍数，因此 φ(50)=20∣40，且 40≤10·9。实际登记的 authors 与 priorCredit 将猜想和算例归于孙智伟。该注只报告一个算例并指向相关数据，4.13 原文以猜想提出全称存在命题，故登记使用 open-question、conjecture 与 research-paper；主题 number-theory 对应欧拉函数和整数整除。审核依据为所给固定文献和登记文件的静态对照。https://arxiv.org/pdf/1309.1679v9#page=18 https://oeis.org/A248568",
+  "source_digest": "bf1a31f5c907f681cf6e70b9a077fa59b3137fc1b995af39d134632371c55e37",
+  "target_id": "proposition"
+}
