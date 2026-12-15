@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032741-2BA0-TotientOfSumDividesShiftWithQuadraticBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3d4df038cc810f9f476de60d87de7ee3a645429113fff85789e12173e0f243d5",
+      "source": {
+        "revision": "3752aa7b9a46abd3e84631759b4e042b570f0ffe",
+        "path": "README.md",
+        "sha256": "bf1a31f5c907f681cf6e70b9a077fa59b3137fc1b995af39d134632371c55e37",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 4, printed page 18 (PDF page 18), Conjecture 4.13, dated October 8, 2014.",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture on October 8, 2014. In Remark 4.13 he gives a numerical example and points to OEIS sequence A248568 for related data."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $m$, there exists a positive integer $n$ such that $\\varphi(m+n)\\mid n$. If $m>1$, the witness $n$ can be chosen to satisfy $n\\le m(m-1)$.",
+          "title": "Sun’s Conjecture 4.13 on totient divisibility with a quadratic bound",
+          "value": "The target asks whether Euler’s totient of a sum can divide a positive shift for every positive starting integer, with a quadratic bound on that same shift when the starting integer exceeds one."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，都存在正整数 $n$，使得 $\\varphi(m+n)\\mid n$。若 $m>1$，可选取满足 $n\\le m(m-1)$ 的同一个 $n$。",
+          "title": "孙智伟关于欧拉函数整除及二次上界的猜想 4.13",
+          "value": "这一命题要求对每个正整数找到一个正的增量，使和的欧拉函数值整除该增量，并在起始整数大于一时给这个增量加上二次上界。"
+        }
+      }
+    }
+  }
 }
