@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $m$",
+      "id": "positive-parameter",
+      "lean_fragment": "∀ m : ℕ, 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a positive integer $n$",
+      "id": "positive-witness",
+      "lean_fragment": "∃ n : ℕ,\n    0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The function $\\varphi$ is Euler’s totient function.",
+      "id": "totient-of-sum",
+      "lean_fragment": "Nat.totient (m + n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\varphi(m+n)\\mid n$",
+      "id": "divisibility",
+      "lean_fragment": "(Nat.totient (m + n) ∣ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $m>1$, the witness $n$ can be chosen to satisfy $n\\le m(m-1)$.",
+      "id": "quadratic-bound",
+      "lean_fragment": "(1 < m → n ≤ m * (m - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3752aa7b9a46abd3e84631759b4e042b570f0ffe",
+  "reading": {
+    "en": {
+      "contribution": "For each positive starting integer, the frozen proposition asks for a positive integer shift divisible by the Euler totient of their sum. If the starting integer is greater than one, the same shift must be at most the product of the starting integer and its predecessor.",
+      "credit": "Zhi-Wei Sun posed Conjecture 4.13 on October 8, 2014. In Remark 4.13, he gives the example with starting integer 10 and shift 40 and cites OEIS sequence A248568 for related data.",
+      "motivation": "Sun asks whether every positive starting integer has a positive shift divisible by the Euler totient of the resulting sum. The conjecture also asks how small a valid shift can be, by giving a quadratic upper bound for starting integers above one.",
+      "statement": "For every positive integer $m$, there exists a positive integer $n$ such that $\\varphi(m+n)\\mid n$. If $m>1$, the witness $n$ can be chosen to satisfy $n\\le m(m-1)$.",
+      "title": "Sun’s Conjecture 4.13 on totient divisibility with a quadratic bound"
+    },
+    "zh": {
+      "contribution": "对于任意给定的正整数，冻结命题要求找到一个正整数增量，使两数之和的欧拉函数值整除该增量。当给定的整数大于一时，同一个增量还不得超过该整数与比它小一的整数的乘积。",
+      "credit": "孙智伟于 2014 年 10 月 8 日提出猜想 4.13。他在注 4.13 中给出起始整数为 10、增量为 40 的算例，并引用 OEIS 数列 A248568 作为相关数据。",
+      "motivation": "孙智伟问，每个正整数是否都能找到一个正增量，使所得和的欧拉函数值整除该增量。猜想还对大于一的起始整数给出有效增量的二次上界。",
+      "statement": "对每个正整数 $m$，都存在正整数 $n$，使得 $\\varphi(m+n)\\mid n$。若 $m>1$，可选取满足 $n\\le m(m-1)$ 的同一个 $n$。",
+      "title": "孙智伟关于欧拉函数整除及二次上界的猜想 4.13"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032741-2BA0-TotientOfSumDividesShiftWithQuadraticBound",
+  "review_scope": {
+    "boundary_cases": "m=0 不满足前提，n=0 不满足见证正性。m=1 时上界前件为假，取 n=1 有 φ(2)=1∣1。m=2 已要求上界，n=2 时有 φ(4)=2∣2 且 n=m(m−1)。减法在 m≥1 时给出普通的 m−1。",
+    "correspondence": {
+      "conclusion": "对每个正整数 m，要找到一个正整数 n，使 φ(m+n) 整除 n。若 m≥2，所选的同一个 n 还须满足 n≤m(m−1)。",
+      "correspondence": "README 第 5 行及登记中英译文保留先给定 m、随后选择 n 的顺序，并把两项要求施加于同一个见证。Target 第 4 行用 0<m 限定全称参数并引入 n，第 5 行依次要求见证为正、整除与条件上界。README 第 13 行明确 φ 为欧拉函数，Target 用 Nat.totient。",
+      "definitions": "对 k=m+n≥2，欧拉函数 φ(k) 是 1 至 k−1 中与 k 互素的整数个数。φ(k)∣n 表示存在正整数 q 使 n=qφ(k)。上界 m(m−1) 是 m 与其前驱的乘积，边界取等号时也允许。",
+      "hypotheses": "参数 m 为任意正整数，存在量化的见证 n 也须为正整数。m>1 是对见证附加上界的条件，m=1 仍须有正的整除见证。",
+      "reviewer": "site-review-kqcGbAgi9m2_tv13f2ebLe-R0ciGA1eoWRW8OZ3hXtY",
+      "scope": "猜想 4.13 的两句话构成一个完整命题。第二句以同一个整除见证为对象，对 m>1 缩小允许的见证集合。在 m=1 可直接用 n=1。紧随其后的 Remark 4.13 提供 m=10 的算例和 OEIS A248568 的数据出处。前后的 4.12 与 4.14 各自另有编号与结论。https://arxiv.org/pdf/1309.1679v9#page=18",
+      "source_statement": "孙智伟《Some new problems in additive combinatorics》第 4 节，arXiv:1309.1679v9 的 PDF 页码和印刷页码均为 18。Conjecture 4.13 标注 2014-10-08，原文为“For any m ∈ ℤ⁺, there is a positive integer n such that φ(m + n) | n. Moreover, we may require n ≤ m(m − 1) for m > 1.” https://arxiv.org/pdf/1309.1679v9#page=18"
+    },
+    "dependencies": "Target 导入 Mathlib。Nat.totient 计数小于输入且与其互素的自然数，输入至少为 2 时该集合与 1 至输入减一的既约剩余类代表一致。符号 ∣、+、-、*、< 和 ≤ 分别使用自然数上的整除、加法、减法、乘法、严格序和非严格序。",
+    "domains": "m 和 n 在 ℕ 中取值，分别由 0<m 和 0<n 对应纸面的正整数。和、减一、乘积、整除、大小比较和欧拉函数值均在 ℕ 上计算。",
+    "nonvacuity": "m=1 与 m=2 分别给出条件上界的两个分支中最小的有效参数。对任意允许的 m,n 都有 m+n≥2，故 1 是一个被欧拉函数计入的元素，除数为正。原文的 m=10,n=40 给出 φ(50)=20、40=2·20、40≤90。",
+    "preparer": "site-publication-3752aa7b9a46abd3e84631759b4e042b570f0ffe",
+    "reviewer": "site-review-kqcGbAgi9m2_tv13f2ebLe-R0ciGA1eoWRW8OZ3hXtY",
+    "source_sha256": "bf1a31f5c907f681cf6e70b9a077fa59b3137fc1b995af39d134632371c55e37",
+    "target_digest": "3d4df038cc810f9f476de60d87de7ee3a645429113fff85789e12173e0f243d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Section 4, printed page 18 (PDF page 18), Conjecture 4.13, dated October 8, 2014.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the conjecture on October 8, 2014. In Remark 4.13 he gives a numerical example and points to OEIS sequence A248568 for related data.",
+    "revision": "3752aa7b9a46abd3e84631759b4e042b570f0ffe",
+    "sha256": "bf1a31f5c907f681cf6e70b9a077fa59b3137fc1b995af39d134632371c55e37"
+  },
+  "source_digest": "bf1a31f5c907f681cf6e70b9a077fa59b3137fc1b995af39d134632371c55e37",
+  "sources": {
+    "README.md": {
+      "sha256": "bf1a31f5c907f681cf6e70b9a077fa59b3137fc1b995af39d134632371c55e37"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → ∃ n : ℕ,\n    0 < n ∧ (Nat.totient (m + n) ∣ n) ∧ (1 < m → n ≤ m * (m - 1))\n",
+    "state": "preparing",
+    "target_digest": "3d4df038cc810f9f476de60d87de7ee3a645429113fff85789e12173e0f243d5"
+  },
+  "target_id": "proposition"
+}

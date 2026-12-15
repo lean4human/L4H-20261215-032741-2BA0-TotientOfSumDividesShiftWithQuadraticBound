@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3d4df038cc810f9f476de60d87de7ee3a645429113fff85789e12173e0f243d5",
-      "source": {
-        "revision": "3752aa7b9a46abd3e84631759b4e042b570f0ffe",
-        "path": "README.md",
-        "sha256": "bf1a31f5c907f681cf6e70b9a077fa59b3137fc1b995af39d134632371c55e37",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Section 4, printed page 18 (PDF page 18), Conjecture 4.13, dated October 8, 2014.",
-        "prior_credit": "Zhi-Wei Sun posed the conjecture on October 8, 2014. In Remark 4.13 he gives a numerical example and points to OEIS sequence A248568 for related data."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $m$, there exists a positive integer $n$ such that $\\varphi(m+n)\\mid n$. If $m>1$, the witness $n$ can be chosen to satisfy $n\\le m(m-1)$.",
@@ -35,7 +23,43 @@
           "title": "孙智伟关于欧拉函数整除及二次上界的猜想 4.13",
           "value": "这一命题要求对每个正整数找到一个正的增量，使和的欧拉函数值整除该增量，并在起始整数大于一时给这个增量加上二次上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=0 不满足前提，n=0 不满足见证正性。m=1 时上界前件为假，取 n=1 有 φ(2)=1∣1。m=2 已要求上界，n=2 时有 φ(4)=2∣2 且 n=m(m−1)。减法在 m≥1 时给出普通的 m−1。",
+        "correspondence": {
+          "conclusion": "对每个正整数 m，要找到一个正整数 n，使 φ(m+n) 整除 n。若 m≥2，所选的同一个 n 还须满足 n≤m(m−1)。",
+          "correspondence": "README 第 5 行及登记中英译文保留先给定 m、随后选择 n 的顺序，并把两项要求施加于同一个见证。Target 第 4 行用 0<m 限定全称参数并引入 n，第 5 行依次要求见证为正、整除与条件上界。README 第 13 行明确 φ 为欧拉函数，Target 用 Nat.totient。",
+          "definitions": "对 k=m+n≥2，欧拉函数 φ(k) 是 1 至 k−1 中与 k 互素的整数个数。φ(k)∣n 表示存在正整数 q 使 n=qφ(k)。上界 m(m−1) 是 m 与其前驱的乘积，边界取等号时也允许。",
+          "hypotheses": "参数 m 为任意正整数，存在量化的见证 n 也须为正整数。m>1 是对见证附加上界的条件，m=1 仍须有正的整除见证。",
+          "reviewer": "site-review-kqcGbAgi9m2_tv13f2ebLe-R0ciGA1eoWRW8OZ3hXtY",
+          "scope": "猜想 4.13 的两句话构成一个完整命题。第二句以同一个整除见证为对象，对 m>1 缩小允许的见证集合。在 m=1 可直接用 n=1。紧随其后的 Remark 4.13 提供 m=10 的算例和 OEIS A248568 的数据出处。前后的 4.12 与 4.14 各自另有编号与结论。https://arxiv.org/pdf/1309.1679v9#page=18",
+          "source_statement": "孙智伟《Some new problems in additive combinatorics》第 4 节，arXiv:1309.1679v9 的 PDF 页码和印刷页码均为 18。Conjecture 4.13 标注 2014-10-08，原文为“For any m ∈ ℤ⁺, there is a positive integer n such that φ(m + n) | n. Moreover, we may require n ≤ m(m − 1) for m > 1.” https://arxiv.org/pdf/1309.1679v9#page=18"
+        },
+        "dependencies": "Target 导入 Mathlib。Nat.totient 计数小于输入且与其互素的自然数，输入至少为 2 时该集合与 1 至输入减一的既约剩余类代表一致。符号 ∣、+、-、*、< 和 ≤ 分别使用自然数上的整除、加法、减法、乘法、严格序和非严格序。",
+        "domains": "m 和 n 在 ℕ 中取值，分别由 0<m 和 0<n 对应纸面的正整数。和、减一、乘积、整除、大小比较和欧拉函数值均在 ℕ 上计算。",
+        "evidence": {
+          "audit_sha256": "8eef3d77fb6d0a3f515f5a3a229e1ca0725263f5fdeacfdc9fbb733a3922890e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4cb8c473112690303afc89cb20b2646164d70305bd7c9e73c441a81688782d2c"
+        },
+        "nonvacuity": "m=1 与 m=2 分别给出条件上界的两个分支中最小的有效参数。对任意允许的 m,n 都有 m+n≥2，故 1 是一个被欧拉函数计入的元素，除数为正。原文的 m=10,n=40 给出 φ(50)=20、40=2·20、40≤90。",
+        "preparer": "site-publication-3752aa7b9a46abd3e84631759b4e042b570f0ffe",
+        "reviewer": "site-review-kqcGbAgi9m2_tv13f2ebLe-R0ciGA1eoWRW8OZ3hXtY",
+        "source_sha256": "bf1a31f5c907f681cf6e70b9a077fa59b3137fc1b995af39d134632371c55e37",
+        "target_digest": "3d4df038cc810f9f476de60d87de7ee3a645429113fff85789e12173e0f243d5"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 4, printed page 18 (PDF page 18), Conjecture 4.13, dated October 8, 2014.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture on October 8, 2014. In Remark 4.13 he gives a numerical example and points to OEIS sequence A248568 for related data.",
+        "revision": "3752aa7b9a46abd3e84631759b4e042b570f0ffe",
+        "sha256": "bf1a31f5c907f681cf6e70b9a077fa59b3137fc1b995af39d134632371c55e37"
+      },
+      "state": "ready",
+      "target_digest": "3d4df038cc810f9f476de60d87de7ee3a645429113fff85789e12173e0f243d5"
     }
   }
 }
